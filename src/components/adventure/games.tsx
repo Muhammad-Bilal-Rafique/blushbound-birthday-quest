@@ -457,39 +457,22 @@ export function FinalArrangement({ onDone }: GameProps) {
   const elements = birthdayContent.chapters.filter(
     (c) => c.id < 6 && rewards.includes(c.reward.id),
   );
-  const [placed, setPlaced] = useState<string[]>([]);
-  const done = placed.length === 5;
   return (
     <section className="game-section">
       <h2>One last bouquet</h2>
-      <p className="game-meta">{placed.length} / 5 keepsakes woven together</p>
-      <div className={`bouquet-stage ${done ? "complete" : ""}`}>
+      <p className="game-meta">All your little keepsakes, together</p>
+      <div className="bouquet-stage complete">
         <DestinationArt chapter={6} />
         <div className="bouquet-flowers">
-          {placed.map((id, i) => (
-            <motion.div key={id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          {elements.map((chapter, i) => (
+            <motion.div key={chapter.reward.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <Flower kind={i} />
             </motion.div>
           ))}
         </div>
       </div>
-      <div className="reward-elements">
-        {elements.map((c) => (
-          <Button
-            variant="storyOutline"
-            key={c.reward.id}
-            disabled={placed.includes(c.reward.id)}
-            onClick={() => setPlaced([...new Set([...placed, c.reward.id])])}
-          >
-            {placed.includes(c.reward.id) ? <Check /> : <Sparkles />}
-            {c.reward.name}
-          </Button>
-        ))}
-      </div>
-      <p className="game-feedback" role="status">
-        {done ? "Every little chapter, gathered into one." : ""}
-      </p>
-      {done && <GameDone onDone={onDone} />}
+      <p className="game-meta">{elements.map((chapter) => chapter.reward.name).join(" · ")}</p>
+      <GameDone onDone={onDone} />
     </section>
   );
 }

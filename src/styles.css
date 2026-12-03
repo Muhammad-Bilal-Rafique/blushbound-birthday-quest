@@ -933,16 +933,6 @@
 .bouquet-flowers .flower-art:nth-child(even) {
   transform: translateY(-23px) rotate(-12deg);
 }
-.reward-elements {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 22px;
-}
-.reward-elements .story-outline {
-  font-size: 11px;
-}
 .quiz-panel {
   max-width: 630px;
   margin: auto;

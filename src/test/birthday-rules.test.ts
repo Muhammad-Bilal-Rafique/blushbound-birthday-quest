@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { birthdayContent, validateBirthdayContent, type ChapterId } from "@/data/birthday-content";
+import { FinalArrangement } from "@/components/adventure/games";
 import {
   collectReason,
   completeProgress,
@@ -44,12 +47,12 @@ describe("Birthday adventure rules", () => {
     expect(collectReason({ ...initialProgress }, "reason-01").reasons).toEqual([]);
     expect(collectReason({ ...initialProgress, completed: [1] }, "unknown").reasons).toEqual([]);
   });
-  it("all six questions have four options and exactly one valid correct answer", () => {
+  it("each chapter has a unique question with four options and one valid correct answer", () => {
     expect(birthdayContent.chapters).toHaveLength(6);
+    expect(new Set(birthdayContent.chapters.map((chapter) => chapter.question.text)).size).toBe(6);
     for (const c of birthdayContent.chapters) {
       expect(c.question.options).toHaveLength(4);
       expect(c.question.options.filter((o) => o.id === c.question.correctOptionId)).toHaveLength(1);
-      expect(c.question.correctOptionId).toBe("a");
     }
   });
   it("the birthday game has five activities and the floral game has five valid steps", () => {
@@ -71,6 +74,13 @@ describe("Birthday adventure rules", () => {
       );
     expect(progress.completed).toEqual([1, 2, 3, 4, 5, 6]);
     expect(new Set(progress.rewards).size).toBe(6);
+  });
+  it("lets the final chapter continue without arranging keepsakes", () => {
+    const onDone = vi.fn();
+    render(createElement(FinalArrangement, { onDone }));
+    expect(screen.queryByText(/keepsakes woven together/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /a little question/i }));
+    expect(onDone).toHaveBeenCalledOnce();
   });
   it("saved progress reads back with completed chapters and twenty collected reasons", () => {
     const state = {
@@ -103,7 +113,7 @@ describe("Birthday adventure rules", () => {
     });
   });
   it("configuration checks flag placeholders and bad answer IDs without crashing", () => {
-    expect(validateBirthdayContent(birthdayContent)).toHaveLength(1);
+    expect(validateBirthdayContent(birthdayContent)).toEqual([]);
     const bad = structuredClone(birthdayContent);
     const first = bad.chapters[0];
     if (!first) throw new Error("Missing test fixture");
