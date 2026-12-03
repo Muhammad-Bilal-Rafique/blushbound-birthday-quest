@@ -1,23 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { BirthdayWorld } from "@/components/adventure/world";
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "A Little World of Us — A 20th Birthday Adventure" },
+      {
+        name: "description",
+        content:
+          "A dreamy storybook garden, six little adventures, twenty reasons, and a birthday journey made just for you.",
+      },
+      { property: "og:title", content: "A Little World of Us — A Birthday Adventure" },
+      {
+        property: "og:description",
+        content:
+          "Step into a blush-pink garden and discover six chapters of a very special twentieth birthday.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: BirthdayWorld,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

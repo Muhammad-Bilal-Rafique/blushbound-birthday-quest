@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Birthday adventure architecture
+
+- Keep all personalized text and game configurations in `src/data/birthday-content.ts`; this lets the owner personalize the experience without touching presentation code.
+- The index route is one stateful adventure, not six separate content pages; the local store owns chapter navigation and sequential access.
+- Use the Zustand store with manual post-mount hydration and validated, ID-only saves; this prevents hydration mismatches and avoids duplicating private messages in browser storage.
+- Keep original SVG garden illustrations and game interactions in separate adventure modules; semantic pigments live only in the global design system.
